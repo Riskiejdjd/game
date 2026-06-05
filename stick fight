@@ -1,0 +1,61 @@
+import random
+import time
+
+def show_health(player_hp, enemy_hp):
+    """Displays the current health bars of both fighters."""
+    player_bar = "█" * (player_hp // 10) + "░" * ((100 - player_hp) // 10)
+    enemy_bar = "█" * (enemy_hp // 10) + "░" * ((100 - enemy_hp) // 10)
+    print("\n" + "="*40)
+    print(f"PLAYER [HP: {player_hp}/100]: {player_bar}")
+    print(f"ENEMY  [HP: {enemy_hp}/100]: {enemy_bar}")
+    print("="*40 + "\n")
+
+def stick_fight():
+    print("        O                O    ")
+    print("       /|\\              /|\\   ")
+    print("       / \\              / \\   ")
+    print("\n--- WELCOME TO STICK FIGHTER ---")
+    
+    player_hp = 100
+    enemy_hp = 100
+    
+    while player_hp > 0 and enemy_hp > 0:
+        show_health(player_hp, enemy_hp)
+        
+        # --- PLAYER'S TURN ---
+        print("Choose your move:")
+        print("1. Quick Strike (Reliable, lower damage)")
+        print("2. Heavy Chop   (High damage, chance to miss)")
+        print("3. Meditate     (Heal some HP)")
+        
+        choice = input("Enter 1, 2, or 3: ").strip()
+        print("-" * 30)
+        
+        player_damage = 0
+        player_heal = 0
+        
+        if choice == '1':
+            player_damage = random.randint(10, 15)
+            print(f"✨ You swing your stick quickly! You hit the enemy for {player_damage} damage.")
+        elif choice == '2':
+            if random.random() > 0.3:  # 70% chance to hit
+                player_damage = random.randint(20, 35)
+                print(f"💥 CRACK! A massive overhead heavy chop deals {player_damage} damage!")
+            else:
+                print("💨 You swung too hard and missed entirely!")
+        elif choice == '3':
+            player_heal = random.randint(15, 25)
+            player_hp = min(100, player_hp + player_heal)
+            print(f"🧘 You take a defensive stance and breathe. Healed for {player_heal} HP.")
+        else:
+            print("🤔 You fumbled around and wasted your turn!")
+        
+        # Apply player's damage to enemy
+        enemy_hp -= player_damage
+        if enemy_hp <= 0:
+            break
+            
+        time.sleep(1.5)  # Dramatic pause
+        
+        # --- ENEMY'S TURN ---
+        print("\nEnemy
